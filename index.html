@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Tracker Dieta — Sofía</title>
+<style>
+  :root {
+    --green: #1D6E4F;
+    --green-light: #E8F5EE;
+    --orange: #B45309;
+    --orange-light: #FEF3E2;
+    --purple: #5B21B6;
+    --purple-light: #F3EEFF;
+    --teal: #0F766E;
+    --teal-light: #F0FDFA;
+    --gray: #6B7280;
+    --gray-light: #F9FAFB;
+    --red: #DC2626;
+    --red-light: #FEF2F2;
+    --border: #E5E7EB;
+    --text: #111827;
+    --text-muted: #9CA3AF;
+    --text-secondary: #6B7280;
+    --bg: #F9FAFB;
+    --white: #FFFFFF;
+    --radius: 12px;
+    --success: #059669;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    max-width: 480px;
+    margin: 0 auto;
+    padding-bottom: 80px;
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 16px 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--green);
+  }
+
+  .header-date {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+
+  .week-nav {
+    display: flex;
+    gap: 6px;
+    padding: 10px 16px;
+    overflow-x: auto;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .week-nav::-webkit-scrollbar { display: none; }
+
+  .day-btn {
+    flex-shrink: 0;
+    padding: 5px 11px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    font-size: 12px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .day-btn.active {
+    background: var(--green);
+    color: var(--white);
+    border-color: var(--green);
+    font-weight: 500;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding: 12px 16px;
+  }
+
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+  }
+  .stat-label { font-size: 11px; color: var(--text-muted); margin-bottom: 3px; }
+  .stat-val { font-size: 22px; font-weight: 600; color: var(--text); }
+  .stat-sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+
+  .adh-bar {
+    height: 5px;
+    background: var(--gray-light);
+    border-radius: 100px;
+    overflow: hidden;
+    margin-top: 5px;
+  }
+  .adh-fill {
+    height: 100%;
+    background: var(--success);
+    border-radius: 100px;
+    transition: width 0.3s ease;
+  }
+
+  .day-context {
+    padding: 8px 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .tag-green { background: var(--green-light); color: var(--green); }
+  .tag-purple { background: var(--purple-light); color: var(--purple); }
+
+  .section { padding: 0 16px 8px; }
+
+  .meal-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .meal-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .meal-icon { font-size: 16px; }
+  .meal-title { font-size: 14px; font-weight: 600; flex: 1; }
+  .meal-time { font-size: 11px; color: var(--text-muted); }
+  .meal-kcal { font-size: 12px; color: var(--text-muted); }
+
+  .item-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.1s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .item-row:last-child { border-bottom: none; }
+  .item-row:active { background: var(--gray-light); }
+
+  .item-check {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 5px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    background: var(--white);
+  }
+  .item-row.checked .item-check {
+    background: var(--success);
+    border-color: var(--success);
+  }
+  .item-row.checked .item-check::after {
+    content: '✓';
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .item-label {
+    font-size: 13px;
+    color: var(--text);
+    flex: 1;
+    line-height: 1.4;
+  }
+  .item-row.checked .item-label {
+    color: var(--text-muted);
+    text-decoration: line-through;
+  }
+
+  .item-kcal {
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+
+  .extras-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .extras-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--text);
+    background: var(--bg);
+    resize: none;
+    outline: none;
+  }
+  textarea:focus { border-color: var(--green); }
+
+  .extras-kcal-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+  }
+  .extras-kcal-row label { font-size: 12px; color: var(--text-muted); }
+  .extras-kcal-row input {
+    width: 80px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 13px;
+    text-align: right;
+    outline: none;
+    background: var(--bg);
+  }
+  .extras-kcal-row input:focus { border-color: var(--green); }
+
+  .save-btn {
+    width: calc(100% - 32px);
+    margin: 0 16px 12px;
+    padding: 13px;
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .save-btn:active { opacity: 0.85; }
+  .save-btn.saving { opacity: 0.6; }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text);
+    color: var(--white);
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    opacity: 0;
+    transition: opacity 0.2s;
+    z-index: 200;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
+
+  .loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  .error-bar {
+    background: var(--red-light);
+    color: var(--red);
+    font-size: 12px;
+    padding: 8px 16px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-title">Tracker Dieta — Sofía</div>
+  <div class="header-date" id="headerDate">Semana 2–8 julio 2026</div>
+</header>
+
+<div class="week-nav" id="weekNav"></div>
+
+<div id="errorBar" class="error-bar" style="display:none"></div>
+
+<div id="statsGrid" class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-label">Calorías del día</div>
+    <div class="stat-val" id="sKcal">—</div>
+    <div class="stat-sub">kcal aprox</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Items del plan</div>
+    <div class="stat-val" id="sItems">—</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Adherencia hoy</div>
+    <div class="stat-val" id="sAdh">—</div>
+    <div class="adh-bar"><div class="adh-fill" id="adhFill" style="width:0%"></div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Adherencia semana</div>
+    <div class="stat-val" id="sWeek">—</div>
+    <div class="stat-sub" id="sWeekSub"></div>
+  </div>
+</div>
+
+<div class="day-context" id="dayContext"></div>
+
+<div class="section" id="mealsSection">
+  <div class="loading">Cargando...</div>
+</div>
+
+<button class="save-btn" id="saveBtn" onclick="saveDay()">Guardar día</button>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API_KEY = '$2a$10$g8mjzv7DPmXU3tFagXqsOOuLJBHtbe153B.kvMRF0RU.ZgAnHndJC';
+const BIN_NAME = 'sofia-tracker-jul2026';
+let BIN_ID = null;
+
+const DAYS = [
+  {label:'Lun 2', full:'Lunes 2 jul', gym:'Gym pierna + masaje', baile:true},
+  {label:'Mar 3', full:'Martes 3 jul', gym:'Gym hombro/brazo', baile:true},
+  {label:'Mié 4', full:'Miércoles 4 jul', gym:'Gym glúteo', baile:true},
+  {label:'Jue 5', full:'Jueves 5 jul', gym:'Descanso', baile:false},
+  {label:'Vie 6', full:'Viernes 6 jul', gym:'Gym tren superior', baile:false},
+  {label:'Sáb 7', full:'Sábado 7 jul', gym:'Gym pierna', baile:false},
+  {label:'Dom 8', full:'Domingo 8 jul', gym:'Prep semana', baile:false},
+];
+
+function getMeals(dayIdx) {
+  const isSat = dayIdx === 5;
+  const isSun = dayIdx === 6;
+  return [
+    {
+      id:'inicio', icon:'🌅', title:'Al despertar', time:'',
+      items:[
+        {l:'Eutirox (en ayuno)', k:0},
+        {l:'Gotas homeopáticas — 20 gotas', k:0},
+      ]
+    },
+    {
+      id:'desayuno', icon:'☕', title:'Desayuno', time:'8:30–9:30 am',
+      items: (isSat) ? [
+        {l:'Jugo verde licuado (apio, espinaca, pepino, limón, jengibre, piña)', k:60},
+        {l:'Opción B — 3 huevos completos + pimiento + ¼ aguacate', k:290},
+        {l:'Fentermina + Dabex + Ilimit', k:0},
+        {l:'Gotas homeopáticas — 20 gotas', k:0},
+      ] : [
+        {l:'Opción A — yogur griego 1 taza + 1 EQ fruta + 10 nueces o almendras + 3 cápsulas de nopal', k:280},
+        {l:'Opción B — 3 huevos + pimiento + ¼ aguacate (máx 2 días/sem)', k:290},
+        {l:'Fentermina + Dabex + Ilimit', k:0},
+        {l:'Gotas homeopáticas — 20 gotas', k:0},
+      ]
+    },
+    {
+      id:'almuerzo', icon:'🍽️', title:'Almuerzo', time:'2:00 pm',
+      items:[
+        {l:'Gotas homeopáticas — 20 gotas (15 min antes)', k:0},
+        {l:'Proteína 150g — pollo, res, pescado o pavo', k:225},
+        {l:'Verduras — apio, chayote, lechuga, jitomate, calabacita, zanahoria o pepino', k:50},
+        {l:'Jugo de 1 limón', k:5},
+        {l:'½ taza quinoa, arroz o papa pequeña (opcional)', k:100},
+        {l:'1 taza gelatina light en agua', k:10},
+        {l:'Agua de jamaica con canela o agua de fruta con stevia', k:5},
+      ]
+    },
+    {
+      id:'cena', icon:'🌙', title:'Cena', time:'9:30–10:30 pm',
+      items:[
+        {l:'Gotas homeopáticas — 20 gotas (15 min antes)', k:0},
+        {l:'Opción 1 — 1 scoop proteína en polvo + 10 nueces o almendras + 1 EQ fruta', k:320},
+        {l:'Opción 2 — pescado, salmón o atún + verduras', k:280},
+      ]
+    },
+    {
+      id:'noche', icon:'💤', title:'Antes de dormir', time:'',
+      items:[
+        {l:'Magnesio', k:0},
+      ]
+    },
+  ];
+}
+
+let currentDay = 0;
+let weekData = {};
+let isLoading = false;
+
+function getTodayIndex() {
+  const today = new Date();
+  const day = today.getDay();
+  const map = {4:0, 2:1, 3:2, 5:3, 6:4, 0:5, 1:6};
+  return map[day] !== undefined ? map[day] : 0;
+}
+
+async function initBin() {
+  try {
+    const searchRes = await fetch('https://api.jsonbin.io/v3/b?collectionId=&name=' + BIN_NAME, {
+      headers: { 'X-Master-Key': API_KEY }
+    });
+    if (searchRes.ok) {
+      const bins = await searchRes.json();
+      if (bins && bins.length > 0) {
+        BIN_ID = bins[0].record._id || null;
+      }
+    }
+  } catch(e) {}
+
+  if (!BIN_ID) {
+    await createBin();
+  } else {
+    await loadFromBin();
+  }
+}
+
+async function createBin() {
+  try {
+    const res = await fetch('https://api.jsonbin.io/v3/b', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Master-Key': API_KEY,
+        'X-Bin-Name': BIN_NAME,
+        'X-Bin-Private': 'true',
+      },
+      body: JSON.stringify({ weekData: {}, version: 1 })
+    });
+    if (res.ok) {
+      const data = await res.json();
+      BIN_ID = data.metadata.id;
+      weekData = {};
+    } else {
+      showError('No se pudo conectar con JSONbin. Trabaja offline por ahora.');
+    }
+  } catch(e) {
+    showError('Sin conexión. Los datos se guardarán localmente.');
+    loadFromLocal();
+  }
+}
+
+async function loadFromBin() {
+  try {
+    const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}/latest`, {
+      headers: { 'X-Master-Key': API_KEY }
+    });
+    if (res.ok) {
+      const data = await res.json();
+      weekData = data.record.weekData || {};
+      saveToLocal();
+    } else {
+      loadFromLocal();
+    }
+  } catch(e) {
+    loadFromLocal();
+    showError('Cargando desde cache local.');
+  }
+}
+
+async function saveToBin() {
+  if (!BIN_ID) {
+    saveToLocal();
+    return false;
+  }
+  try {
+    const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Master-Key': API_KEY,
+      },
+      body: JSON.stringify({ weekData, version: 1 })
+    });
+    if (res.ok) {
+      saveToLocal();
+      return true;
+    }
+    return false;
+  } catch(e) {
+    saveToLocal();
+    return false;
+  }
+}
+
+function saveToLocal() {
+  try { localStorage.setItem('sofia-tracker', JSON.stringify(weekData)); } catch(e) {}
+}
+
+function loadFromLocal() {
+  try {
+    const local = localStorage.getItem('sofia-tracker');
+    if (local) weekData = JSON.parse(local);
+  } catch(e) {}
+}
+
+function showError(msg) {
+  const bar = document.getElementById('errorBar');
+  bar.textContent = msg;
+  bar.style.display = 'block';
+  setTimeout(() => bar.style.display = 'none', 4000);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function dk(i) { return 'day' + i; }
+
+function loadDayData(i) {
+  return weekData[dk(i)] || { checked: {}, extras: '', extraKcal: 0 };
+}
+
+function buildNav() {
+  const nav = document.getElementById('weekNav');
+  nav.innerHTML = '';
+  DAYS.forEach((d, i) => {
+    const b = document.createElement('button');
+    b.className = 'day-btn' + (i === currentDay ? ' active' : '');
+    b.textContent = d.label;
+    b.onclick = () => switchDay(i);
+    nav.appendChild(b);
+  });
+  nav.children[currentDay].scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+
+function switchDay(i) {
+  currentDay = i;
+  buildNav();
+  renderDay();
+}
+
+function renderDay() {
+  const day = DAYS[currentDay];
+  const d = loadDayData(currentDay);
+  const meals = getMeals(currentDay);
+
+  const ctx = document.getElementById('dayContext');
+  ctx.innerHTML = '';
+  const gymTag = document.createElement('span');
+  gymTag.className = 'tag tag-green';
+  gymTag.textContent = day.gym;
+  ctx.appendChild(gymTag);
+  if (day.baile) {
+    const baileTag = document.createElement('span');
+    baileTag.className = 'tag tag-purple';
+    baileTag.textContent = 'Baile';
+    ctx.appendChild(baileTag);
+  }
+
+  const section = document.getElementById('mealsSection');
+  section.innerHTML = '';
+
+  meals.forEach(meal => {
+    const card = document.createElement('div');
+    card.className = 'meal-card';
+
+    const hdr = document.createElement('div');
+    hdr.className = 'meal-header';
+    hdr.innerHTML = `<span class="meal-icon">${meal.icon}</span><span class="meal-title">${meal.title}</span>${meal.time ? `<span class="meal-time">${meal.time}</span>` : ''}`;
+    card.appendChild(hdr);
+
+    meal.items.forEach((item, idx) => {
+      const cid = meal.id + '_' + idx;
+      const isChecked = d.checked[cid] || false;
+      const row = document.createElement('div');
+      row.className = 'item-row' + (isChecked ? ' checked' : '');
+      row.innerHTML = `
+        <div class="item-check"></div>
+        <span class="item-label">${item.l}</span>
+        ${item.k > 0 ? `<span class="item-kcal">~${item.k}</span>` : ''}
+      `;
+      row.addEventListener('click', () => {
+        row.classList.toggle('checked');
+        const dd = loadDayData(currentDay);
+        dd.checked[cid] = row.classList.contains('checked');
+        if (!weekData[dk(currentDay)]) weekData[dk(currentDay)] = { checked: {}, extras: '', extraKcal: 0 };
+        weekData[dk(currentDay)].checked[cid] = dd.checked[cid];
+        recalc();
+      });
+      card.appendChild(row);
+    });
+
+    section.appendChild(card);
+  });
+
+  const extrasCard = document.createElement('div');
+  extrasCard.className = 'extras-card';
+  extrasCard.innerHTML = `
+    <div class="extras-title">+ Extras fuera del plan</div>
+    <textarea id="extraText" rows="2" placeholder="Ej: 2 quesadillas, 1 refresco, café con azúcar...">${d.extras || ''}</textarea>
+    <div class="extras-kcal-row">
+      <label>Calorías extras estimadas</label>
+      <input type="number" id="extraKcal" placeholder="kcal" min="0" value="${d.extraKcal || ''}" oninput="updateExtras()">
+    </div>
+  `;
+  section.appendChild(extrasCard);
+
+  recalc();
+}
+
+function updateExtras() {
+  if (!weekData[dk(currentDay)]) weekData[dk(currentDay)] = { checked: {}, extras: '', extraKcal: 0 };
+  weekData[dk(currentDay)].extras = document.getElementById('extraText')?.value || '';
+  weekData[dk(currentDay)].extraKcal = parseInt(document.getElementById('extraKcal')?.value) || 0;
+  recalc();
+}
+
+function recalc() {
+  const d = loadDayData(currentDay);
+  const meals = getMeals(currentDay);
+  const extraKcalEl = document.getElementById('extraKcal');
+  const extraTextEl = document.getElementById('extraText');
+
+  const extraKcal = extraKcalEl ? (parseInt(extraKcalEl.value) || 0) : (d.extraKcal || 0);
+  const extras = extraTextEl ? extraTextEl.value : (d.extras || '');
+
+  if (weekData[dk(currentDay)]) {
+    weekData[dk(currentDay)].extraKcal = extraKcal;
+    weekData[dk(currentDay)].extras = extras;
+  }
+
+  let kcal = extraKcal;
+  let checked = 0;
+  const total = meals.reduce((s, m) => s + m.items.length, 0);
+
+  meals.forEach(meal => {
+    meal.items.forEach((item, idx) => {
+      const cid = meal.id + '_' + idx;
+      const row = document.querySelector(`.item-row[data-id="${cid}"]`);
+      const isChecked = weekData[dk(currentDay)]?.checked?.[cid] || false;
+      if (isChecked) { checked++; kcal += item.k; }
+    });
+  });
+
+  document.querySelectorAll('.item-row').forEach(row => {
+    const meal = meals.find(m => m.items.some((_, idx) => {
+      const cid = m.id + '_' + idx;
+      return weekData[dk(currentDay)]?.checked?.[cid];
+    }));
+  });
+
+  let checkedCount = 0;
+  meals.forEach(meal => {
+    meal.items.forEach((_, idx) => {
+      if (weekData[dk(currentDay)]?.checked?.[meal.id + '_' + idx]) checkedCount++;
+    });
+  });
+  kcal = extraKcal;
+  meals.forEach(meal => {
+    meal.items.forEach((item, idx) => {
+      if (weekData[dk(currentDay)]?.checked?.[meal.id + '_' + idx]) kcal += item.k;
+    });
+  });
+
+  const adh = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
+
+  document.getElementById('sKcal').textContent = kcal;
+  document.getElementById('sItems').textContent = checkedCount + '/' + total;
+  document.getElementById('sAdh').textContent = adh + '%';
+  document.getElementById('adhFill').style.width = adh + '%';
+
+  let weekSum = 0, weekDays = 0;
+  DAYS.forEach((_, i) => {
+    const dd = weekData[dk(i)] || {};
+    const cnt = Object.values(dd.checked || {}).filter(Boolean).length;
+    if (cnt > 0) {
+      const tot = getMeals(i).reduce((s, m) => s + m.items.length, 0);
+      weekSum += Math.round((cnt / tot) * 100);
+      weekDays++;
+    }
+  });
+  document.getElementById('sWeek').textContent = weekDays > 0 ? Math.round(weekSum / weekDays) + '%' : '—';
+  document.getElementById('sWeekSub').textContent = weekDays + ' día' + (weekDays !== 1 ? 's' : '') + ' registrados';
+}
+
+async function saveDay() {
+  const extraTextEl = document.getElementById('extraText');
+  const extraKcalEl = document.getElementById('extraKcal');
+
+  if (!weekData[dk(currentDay)]) weekData[dk(currentDay)] = { checked: {}, extras: '', extraKcal: 0 };
+  if (extraTextEl) weekData[dk(currentDay)].extras = extraTextEl.value;
+  if (extraKcalEl) weekData[dk(currentDay)].extraKcal = parseInt(extraKcalEl.value) || 0;
+
+  const btn = document.getElementById('saveBtn');
+  btn.classList.add('saving');
+  btn.textContent = 'Guardando...';
+
+  const ok = await saveToBin();
+  btn.classList.remove('saving');
+  btn.textContent = 'Guardar día';
+
+  showToast(ok ? '✓ Guardado' : '✓ Guardado localmente');
+}
+
+async function init() {
+  currentDay = getTodayIndex();
+  buildNav();
+  document.getElementById('mealsSection').innerHTML = '<div class="loading">Cargando datos...</div>';
+
+  await initBin();
+  renderDay();
+}
+
+init();
+</script>
+</body>
+</html>
