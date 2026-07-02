@@ -12,12 +12,6 @@
     --orange-light: #FEF3E2;
     --purple: #5B21B6;
     --purple-light: #F3EEFF;
-    --teal: #0F766E;
-    --teal-light: #F0FDFA;
-    --gray: #6B7280;
-    --gray-light: #F9FAFB;
-    --red: #DC2626;
-    --red-light: #FEF2F2;
     --border: #E5E7EB;
     --text: #111827;
     --text-muted: #9CA3AF;
@@ -26,20 +20,19 @@
     --white: #FFFFFF;
     --radius: 12px;
     --success: #059669;
+    --red: #DC2626;
+    --red-light: #FEF2F2;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     background: var(--bg);
     color: var(--text);
     max-width: 480px;
     margin: 0 auto;
-    padding-bottom: 80px;
+    padding-bottom: 90px;
     min-height: 100vh;
   }
-
   header {
     background: var(--white);
     border-bottom: 1px solid var(--border);
@@ -48,19 +41,8 @@
     top: 0;
     z-index: 100;
   }
-
-  .header-title {
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--green);
-  }
-
-  .header-date {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-top: 1px;
-  }
-
+  .header-title { font-size: 16px; font-weight: 600; color: var(--green); }
+  .header-date { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
   .week-nav {
     display: flex;
     gap: 6px;
@@ -72,7 +54,6 @@
     scrollbar-width: none;
   }
   .week-nav::-webkit-scrollbar { display: none; }
-
   .day-btn {
     flex-shrink: 0;
     padding: 5px 11px;
@@ -90,14 +71,21 @@
     border-color: var(--green);
     font-weight: 500;
   }
-
+  .day-btn.today {
+    border-color: var(--green);
+    color: var(--green);
+    font-weight: 500;
+  }
+  .day-btn.today.active {
+    background: var(--green);
+    color: var(--white);
+  }
   .stats-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 8px;
     padding: 12px 16px;
   }
-
   .stat-card {
     background: var(--white);
     border: 1px solid var(--border);
@@ -107,21 +95,8 @@
   .stat-label { font-size: 11px; color: var(--text-muted); margin-bottom: 3px; }
   .stat-val { font-size: 22px; font-weight: 600; color: var(--text); }
   .stat-sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
-
-  .adh-bar {
-    height: 5px;
-    background: var(--gray-light);
-    border-radius: 100px;
-    overflow: hidden;
-    margin-top: 5px;
-  }
-  .adh-fill {
-    height: 100%;
-    background: var(--success);
-    border-radius: 100px;
-    transition: width 0.3s ease;
-  }
-
+  .adh-bar { height: 5px; background: var(--bg); border-radius: 100px; overflow: hidden; margin-top: 5px; }
+  .adh-fill { height: 100%; background: var(--success); border-radius: 100px; transition: width 0.3s ease; }
   .day-context {
     padding: 8px 16px;
     font-size: 12px;
@@ -130,7 +105,6 @@
     gap: 8px;
     flex-wrap: wrap;
   }
-
   .tag {
     display: inline-block;
     padding: 2px 8px;
@@ -140,9 +114,7 @@
   }
   .tag-green { background: var(--green-light); color: var(--green); }
   .tag-purple { background: var(--purple-light); color: var(--purple); }
-
   .section { padding: 0 16px 8px; }
-
   .meal-card {
     background: var(--white);
     border: 1px solid var(--border);
@@ -150,7 +122,6 @@
     margin-bottom: 10px;
     overflow: hidden;
   }
-
   .meal-header {
     display: flex;
     align-items: center;
@@ -158,12 +129,9 @@
     padding: 12px 14px 10px;
     border-bottom: 1px solid var(--border);
   }
-
   .meal-icon { font-size: 16px; }
   .meal-title { font-size: 14px; font-weight: 600; flex: 1; }
   .meal-time { font-size: 11px; color: var(--text-muted); }
-  .meal-kcal { font-size: 12px; color: var(--text-muted); }
-
   .item-row {
     display: flex;
     align-items: flex-start;
@@ -171,12 +139,11 @@
     padding: 10px 14px;
     border-bottom: 1px solid var(--border);
     cursor: pointer;
-    transition: background 0.1s;
     -webkit-tap-highlight-color: transparent;
+    transition: background 0.1s;
   }
   .item-row:last-child { border-bottom: none; }
-  .item-row:active { background: var(--gray-light); }
-
+  .item-row:active { background: var(--bg); }
   .item-check {
     width: 18px;
     height: 18px;
@@ -200,25 +167,9 @@
     font-size: 11px;
     font-weight: 700;
   }
-
-  .item-label {
-    font-size: 13px;
-    color: var(--text);
-    flex: 1;
-    line-height: 1.4;
-  }
-  .item-row.checked .item-label {
-    color: var(--text-muted);
-    text-decoration: line-through;
-  }
-
-  .item-kcal {
-    font-size: 11px;
-    color: var(--text-muted);
-    white-space: nowrap;
-    margin-top: 2px;
-  }
-
+  .item-label { font-size: 13px; color: var(--text); flex: 1; line-height: 1.4; }
+  .item-row.checked .item-label { color: var(--text-muted); text-decoration: line-through; }
+  .item-kcal { font-size: 11px; color: var(--text-muted); white-space: nowrap; margin-top: 2px; }
   .extras-card {
     background: var(--white);
     border: 1px solid var(--border);
@@ -231,11 +182,7 @@
     font-weight: 600;
     color: var(--text-secondary);
     margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
   }
-
   textarea {
     width: 100%;
     border: 1px solid var(--border);
@@ -249,7 +196,6 @@
     outline: none;
   }
   textarea:focus { border-color: var(--green); }
-
   .extras-kcal-row {
     display: flex;
     align-items: center;
@@ -266,13 +212,17 @@
     text-align: right;
     outline: none;
     background: var(--bg);
+    color: var(--text);
   }
   .extras-kcal-row input:focus { border-color: var(--green); }
-
   .save-btn {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
     width: calc(100% - 32px);
-    margin: 0 16px 12px;
-    padding: 13px;
+    max-width: 448px;
+    padding: 14px;
     background: var(--green);
     color: var(--white);
     border: none;
@@ -281,13 +231,13 @@
     font-weight: 600;
     cursor: pointer;
     transition: opacity 0.15s;
+    box-shadow: 0 2px 12px rgba(29,110,79,0.3);
   }
   .save-btn:active { opacity: 0.85; }
   .save-btn.saving { opacity: 0.6; }
-
   .toast {
     position: fixed;
-    bottom: 20px;
+    bottom: 76px;
     left: 50%;
     transform: translateX(-50%);
     background: var(--text);
@@ -301,7 +251,6 @@
     white-space: nowrap;
   }
   .toast.show { opacity: 1; }
-
   .loading {
     display: flex;
     align-items: center;
@@ -310,13 +259,13 @@
     color: var(--text-muted);
     font-size: 14px;
   }
-
   .error-bar {
     background: var(--red-light);
     color: var(--red);
     font-size: 12px;
     padding: 8px 16px;
     text-align: center;
+    display: none;
   }
 </style>
 </head>
@@ -324,14 +273,13 @@
 
 <header>
   <div class="header-title">Tracker Dieta — Sofía</div>
-  <div class="header-date" id="headerDate">Semana 2–8 julio 2026</div>
+  <div class="header-date" id="headerDate"></div>
 </header>
 
 <div class="week-nav" id="weekNav"></div>
+<div id="errorBar" class="error-bar"></div>
 
-<div id="errorBar" class="error-bar" style="display:none"></div>
-
-<div id="statsGrid" class="stats-grid">
+<div class="stats-grid">
   <div class="stat-card">
     <div class="stat-label">Calorías del día</div>
     <div class="stat-val" id="sKcal">—</div>
@@ -354,13 +302,9 @@
 </div>
 
 <div class="day-context" id="dayContext"></div>
-
-<div class="section" id="mealsSection">
-  <div class="loading">Cargando...</div>
-</div>
+<div class="section" id="mealsSection"><div class="loading">Cargando...</div></div>
 
 <button class="save-btn" id="saveBtn" onclick="saveDay()">Guardar día</button>
-
 <div class="toast" id="toast"></div>
 
 <script>
@@ -368,19 +312,21 @@ const API_KEY = '$2a$10$g8mjzv7DPmXU3tFagXqsOOuLJBHtbe153B.kvMRF0RU.ZgAnHndJC';
 const BIN_NAME = 'sofia-tracker-jul2026';
 let BIN_ID = null;
 
+// Week starts Thursday July 2 — index 0 = Jul 2 (Thu), index 6 = Jul 8 (Wed)
+const WEEK_START = new Date(2026, 6, 2); // July 2, 2026
+
 const DAYS = [
-  {label:'Lun 2', full:'Lunes 2 jul', gym:'Gym pierna + masaje', baile:true},
-  {label:'Mar 3', full:'Martes 3 jul', gym:'Gym hombro/brazo', baile:true},
-  {label:'Mié 4', full:'Miércoles 4 jul', gym:'Gym glúteo', baile:true},
-  {label:'Jue 5', full:'Jueves 5 jul', gym:'Descanso', baile:false},
-  {label:'Vie 6', full:'Viernes 6 jul', gym:'Gym tren superior', baile:false},
-  {label:'Sáb 7', full:'Sábado 7 jul', gym:'Gym pierna', baile:false},
-  {label:'Dom 8', full:'Domingo 8 jul', gym:'Prep semana', baile:false},
+  {label:'Jue 2', full:'Jueves 2 jul', gym:'Descanso', baile:false},
+  {label:'Vie 3', full:'Viernes 3 jul', gym:'Gym tren superior', baile:false},
+  {label:'Sáb 4', full:'Sábado 4 jul', gym:'Gym pierna', baile:false},
+  {label:'Dom 5', full:'Domingo 5 jul', gym:'Prep semana', baile:false},
+  {label:'Lun 6', full:'Lunes 6 jul', gym:'Gym pierna + masaje', baile:true},
+  {label:'Mar 7', full:'Martes 7 jul', gym:'Gym hombro/brazo', baile:true},
+  {label:'Mié 8', full:'Miércoles 8 jul', gym:'Gym glúteo', baile:true},
 ];
 
 function getMeals(dayIdx) {
-  const isSat = dayIdx === 5;
-  const isSun = dayIdx === 6;
+  const isSat = dayIdx === 2;
   return [
     {
       id:'inicio', icon:'🌅', title:'Al despertar', time:'',
@@ -391,13 +337,13 @@ function getMeals(dayIdx) {
     },
     {
       id:'desayuno', icon:'☕', title:'Desayuno', time:'8:30–9:30 am',
-      items: (isSat) ? [
+      items: isSat ? [
         {l:'Jugo verde licuado (apio, espinaca, pepino, limón, jengibre, piña)', k:60},
         {l:'Opción B — 3 huevos completos + pimiento + ¼ aguacate', k:290},
         {l:'Fentermina + Dabex + Ilimit', k:0},
         {l:'Gotas homeopáticas — 20 gotas', k:0},
       ] : [
-        {l:'Opción A — yogur griego 1 taza + 1 EQ fruta + 10 nueces o almendras + 3 cápsulas de nopal', k:280},
+        {l:'Opción A — yogur griego 1 taza + 1 EQ fruta + 10 nueces/almendras + 3 cáps nopal', k:280},
         {l:'Opción B — 3 huevos + pimiento + ¼ aguacate (máx 2 días/sem)', k:290},
         {l:'Fentermina + Dabex + Ilimit', k:0},
         {l:'Gotas homeopáticas — 20 gotas', k:0},
@@ -419,7 +365,7 @@ function getMeals(dayIdx) {
       id:'cena', icon:'🌙', title:'Cena', time:'9:30–10:30 pm',
       items:[
         {l:'Gotas homeopáticas — 20 gotas (15 min antes)', k:0},
-        {l:'Opción 1 — 1 scoop proteína en polvo + 10 nueces o almendras + 1 EQ fruta', k:320},
+        {l:'Opción 1 — 1 scoop proteína + 10 nueces/almendras + 1 EQ fruta', k:320},
         {l:'Opción 2 — pescado, salmón o atún + verduras', k:280},
       ]
     },
@@ -434,36 +380,18 @@ function getMeals(dayIdx) {
 
 let currentDay = 0;
 let weekData = {};
-let isLoading = false;
 
 function getTodayIndex() {
   const today = new Date();
-  const day = today.getDay();
-  const map = {4:0, 2:1, 3:2, 5:3, 6:4, 0:5, 1:6};
-  return map[day] !== undefined ? map[day] : 0;
+  today.setHours(0,0,0,0);
+  const start = new Date(WEEK_START);
+  start.setHours(0,0,0,0);
+  const diff = Math.round((today - start) / (1000*60*60*24));
+  if (diff >= 0 && diff < 7) return diff;
+  return 0;
 }
 
 async function initBin() {
-  try {
-    const searchRes = await fetch('https://api.jsonbin.io/v3/b?collectionId=&name=' + BIN_NAME, {
-      headers: { 'X-Master-Key': API_KEY }
-    });
-    if (searchRes.ok) {
-      const bins = await searchRes.json();
-      if (bins && bins.length > 0) {
-        BIN_ID = bins[0].record._id || null;
-      }
-    }
-  } catch(e) {}
-
-  if (!BIN_ID) {
-    await createBin();
-  } else {
-    await loadFromBin();
-  }
-}
-
-async function createBin() {
   try {
     const res = await fetch('https://api.jsonbin.io/v3/b', {
       method: 'POST',
@@ -473,80 +401,65 @@ async function createBin() {
         'X-Bin-Name': BIN_NAME,
         'X-Bin-Private': 'true',
       },
-      body: JSON.stringify({ weekData: {}, version: 1 })
+      body: JSON.stringify({weekData:{}, version:1})
     });
     if (res.ok) {
-      const data = await res.json();
-      BIN_ID = data.metadata.id;
-      weekData = {};
-    } else {
-      showError('No se pudo conectar con JSONbin. Trabaja offline por ahora.');
+      const d = await res.json();
+      BIN_ID = d.metadata.id;
+      localStorage.setItem('sofia-bin-id', BIN_ID);
     }
-  } catch(e) {
-    showError('Sin conexión. Los datos se guardarán localmente.');
-    loadFromLocal();
-  }
-}
-
-async function loadFromBin() {
-  try {
-    const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}/latest`, {
-      headers: { 'X-Master-Key': API_KEY }
-    });
-    if (res.ok) {
-      const data = await res.json();
-      weekData = data.record.weekData || {};
-      saveToLocal();
-    } else {
-      loadFromLocal();
-    }
-  } catch(e) {
-    loadFromLocal();
-    showError('Cargando desde cache local.');
-  }
-}
-
-async function saveToBin() {
-  if (!BIN_ID) {
-    saveToLocal();
-    return false;
-  }
-  try {
-    const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}`, {
-      method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-Master-Key': API_KEY,
-      },
-      body: JSON.stringify({ weekData, version: 1 })
-    });
-    if (res.ok) {
-      saveToLocal();
-      return true;
-    }
-    return false;
-  } catch(e) {
-    saveToLocal();
-    return false;
-  }
-}
-
-function saveToLocal() {
-  try { localStorage.setItem('sofia-tracker', JSON.stringify(weekData)); } catch(e) {}
-}
-
-function loadFromLocal() {
-  try {
-    const local = localStorage.getItem('sofia-tracker');
-    if (local) weekData = JSON.parse(local);
   } catch(e) {}
 }
 
-function showError(msg) {
-  const bar = document.getElementById('errorBar');
-  bar.textContent = msg;
-  bar.style.display = 'block';
-  setTimeout(() => bar.style.display = 'none', 4000);
+async function loadBin() {
+  const savedId = localStorage.getItem('sofia-bin-id');
+  if (savedId) {
+    BIN_ID = savedId;
+    try {
+      const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}/latest`, {
+        headers: {'X-Master-Key': API_KEY}
+      });
+      if (res.ok) {
+        const d = await res.json();
+        weekData = d.record.weekData || {};
+        saveLocal();
+        return;
+      }
+    } catch(e) {}
+  }
+  loadLocal();
+  if (!BIN_ID) await initBin();
+}
+
+async function saveToBin() {
+  if (!BIN_ID) { saveLocal(); return false; }
+  try {
+    const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}`, {
+      method: 'PUT',
+      headers: {'Content-Type':'application/json','X-Master-Key':API_KEY},
+      body: JSON.stringify({weekData, version:1})
+    });
+    if (res.ok) { saveLocal(); return true; }
+  } catch(e) {}
+  saveLocal();
+  return false;
+}
+
+function saveLocal() {
+  try { localStorage.setItem('sofia-tracker-data', JSON.stringify(weekData)); } catch(e) {}
+}
+function loadLocal() {
+  try {
+    const d = localStorage.getItem('sofia-tracker-data');
+    if (d) weekData = JSON.parse(d);
+  } catch(e) {}
+}
+
+function showError(msg, duration=4000) {
+  const b = document.getElementById('errorBar');
+  b.textContent = msg;
+  b.style.display = 'block';
+  if (duration) setTimeout(() => b.style.display = 'none', duration);
 }
 
 function showToast(msg) {
@@ -556,23 +469,22 @@ function showToast(msg) {
   setTimeout(() => t.classList.remove('show'), 2000);
 }
 
-function dk(i) { return 'day' + i; }
-
-function loadDayData(i) {
-  return weekData[dk(i)] || { checked: {}, extras: '', extraKcal: 0 };
-}
+function dk(i) { return 'day'+i; }
+function getDayData(i) { return weekData[dk(i)] || {checked:{}, extras:'', extraKcal:0}; }
 
 function buildNav() {
+  const todayIdx = getTodayIndex();
   const nav = document.getElementById('weekNav');
   nav.innerHTML = '';
-  DAYS.forEach((d, i) => {
+  DAYS.forEach((d,i) => {
     const b = document.createElement('button');
-    b.className = 'day-btn' + (i === currentDay ? ' active' : '');
+    b.className = 'day-btn' + (i===currentDay?' active':'') + (i===todayIdx&&i!==currentDay?' today':'');
     b.textContent = d.label;
     b.onclick = () => switchDay(i);
     nav.appendChild(b);
   });
-  nav.children[currentDay].scrollIntoView({ block: 'nearest', inline: 'center' });
+  nav.children[currentDay].scrollIntoView({block:'nearest',inline:'center'});
+  document.getElementById('headerDate').textContent = DAYS[currentDay].full;
 }
 
 function switchDay(i) {
@@ -583,20 +495,20 @@ function switchDay(i) {
 
 function renderDay() {
   const day = DAYS[currentDay];
-  const d = loadDayData(currentDay);
+  const d = getDayData(currentDay);
   const meals = getMeals(currentDay);
 
   const ctx = document.getElementById('dayContext');
   ctx.innerHTML = '';
-  const gymTag = document.createElement('span');
-  gymTag.className = 'tag tag-green';
-  gymTag.textContent = day.gym;
-  ctx.appendChild(gymTag);
+  const g = document.createElement('span');
+  g.className = 'tag tag-green';
+  g.textContent = day.gym;
+  ctx.appendChild(g);
   if (day.baile) {
-    const baileTag = document.createElement('span');
-    baileTag.className = 'tag tag-purple';
-    baileTag.textContent = 'Baile';
-    ctx.appendChild(baileTag);
+    const b = document.createElement('span');
+    b.className = 'tag tag-purple';
+    b.textContent = 'Baile';
+    ctx.appendChild(b);
   }
 
   const section = document.getElementById('mealsSection');
@@ -605,33 +517,26 @@ function renderDay() {
   meals.forEach(meal => {
     const card = document.createElement('div');
     card.className = 'meal-card';
-
     const hdr = document.createElement('div');
     hdr.className = 'meal-header';
-    hdr.innerHTML = `<span class="meal-icon">${meal.icon}</span><span class="meal-title">${meal.title}</span>${meal.time ? `<span class="meal-time">${meal.time}</span>` : ''}`;
+    hdr.innerHTML = `<span class="meal-icon">${meal.icon}</span><span class="meal-title">${meal.title}</span>${meal.time?`<span class="meal-time">${meal.time}</span>`:''}`;
     card.appendChild(hdr);
 
-    meal.items.forEach((item, idx) => {
-      const cid = meal.id + '_' + idx;
-      const isChecked = d.checked[cid] || false;
+    meal.items.forEach((item,idx) => {
+      const cid = meal.id+'_'+idx;
+      const isChecked = d.checked[cid]||false;
       const row = document.createElement('div');
-      row.className = 'item-row' + (isChecked ? ' checked' : '');
-      row.innerHTML = `
-        <div class="item-check"></div>
-        <span class="item-label">${item.l}</span>
-        ${item.k > 0 ? `<span class="item-kcal">~${item.k}</span>` : ''}
-      `;
+      row.className = 'item-row'+(isChecked?' checked':'');
+      row.innerHTML = `<div class="item-check"></div><span class="item-label">${item.l}</span>${item.k>0?`<span class="item-kcal">~${item.k}</span>`:''}`;
       row.addEventListener('click', () => {
-        row.classList.toggle('checked');
-        const dd = loadDayData(currentDay);
-        dd.checked[cid] = row.classList.contains('checked');
-        if (!weekData[dk(currentDay)]) weekData[dk(currentDay)] = { checked: {}, extras: '', extraKcal: 0 };
-        weekData[dk(currentDay)].checked[cid] = dd.checked[cid];
+        const nowChecked = !row.classList.contains('checked');
+        row.classList.toggle('checked', nowChecked);
+        if (!weekData[dk(currentDay)]) weekData[dk(currentDay)] = {checked:{},extras:'',extraKcal:0};
+        weekData[dk(currentDay)].checked[cid] = nowChecked;
         recalc();
       });
       card.appendChild(row);
     });
-
     section.appendChild(card);
   });
 
@@ -639,117 +544,85 @@ function renderDay() {
   extrasCard.className = 'extras-card';
   extrasCard.innerHTML = `
     <div class="extras-title">+ Extras fuera del plan</div>
-    <textarea id="extraText" rows="2" placeholder="Ej: 2 quesadillas, 1 refresco, café con azúcar...">${d.extras || ''}</textarea>
+    <textarea id="extraText" rows="2" placeholder="Ej: 2 quesadillas, 1 refresco...">${d.extras||''}</textarea>
     <div class="extras-kcal-row">
       <label>Calorías extras estimadas</label>
-      <input type="number" id="extraKcal" placeholder="kcal" min="0" value="${d.extraKcal || ''}" oninput="updateExtras()">
+      <input type="number" id="extraKcal" placeholder="kcal" min="0" value="${d.extraKcal||''}">
     </div>
   `;
   section.appendChild(extrasCard);
 
+  document.getElementById('extraKcal').addEventListener('input', recalc);
+  document.getElementById('extraText').addEventListener('input', syncExtras);
+
   recalc();
 }
 
-function updateExtras() {
-  if (!weekData[dk(currentDay)]) weekData[dk(currentDay)] = { checked: {}, extras: '', extraKcal: 0 };
-  weekData[dk(currentDay)].extras = document.getElementById('extraText')?.value || '';
-  weekData[dk(currentDay)].extraKcal = parseInt(document.getElementById('extraKcal')?.value) || 0;
-  recalc();
+function syncExtras() {
+  if (!weekData[dk(currentDay)]) weekData[dk(currentDay)] = {checked:{},extras:'',extraKcal:0};
+  weekData[dk(currentDay)].extras = document.getElementById('extraText')?.value||'';
 }
 
 function recalc() {
-  const d = loadDayData(currentDay);
   const meals = getMeals(currentDay);
-  const extraKcalEl = document.getElementById('extraKcal');
-  const extraTextEl = document.getElementById('extraText');
+  const total = meals.reduce((s,m)=>s+m.items.length,0);
+  const dd = weekData[dk(currentDay)]||{checked:{},extras:'',extraKcal:0};
+  const extraKcal = parseInt(document.getElementById('extraKcal')?.value)||dd.extraKcal||0;
 
-  const extraKcal = extraKcalEl ? (parseInt(extraKcalEl.value) || 0) : (d.extraKcal || 0);
-  const extras = extraTextEl ? extraTextEl.value : (d.extras || '');
-
-  if (weekData[dk(currentDay)]) {
-    weekData[dk(currentDay)].extraKcal = extraKcal;
-    weekData[dk(currentDay)].extras = extras;
-  }
+  if (!weekData[dk(currentDay)]) weekData[dk(currentDay)] = {checked:{},extras:'',extraKcal:0};
+  weekData[dk(currentDay)].extraKcal = extraKcal;
 
   let kcal = extraKcal;
   let checked = 0;
-  const total = meals.reduce((s, m) => s + m.items.length, 0);
-
   meals.forEach(meal => {
-    meal.items.forEach((item, idx) => {
-      const cid = meal.id + '_' + idx;
-      const row = document.querySelector(`.item-row[data-id="${cid}"]`);
-      const isChecked = weekData[dk(currentDay)]?.checked?.[cid] || false;
-      if (isChecked) { checked++; kcal += item.k; }
+    meal.items.forEach((item,idx) => {
+      if (weekData[dk(currentDay)]?.checked?.[meal.id+'_'+idx]) {
+        checked++;
+        kcal += item.k;
+      }
     });
   });
 
-  document.querySelectorAll('.item-row').forEach(row => {
-    const meal = meals.find(m => m.items.some((_, idx) => {
-      const cid = m.id + '_' + idx;
-      return weekData[dk(currentDay)]?.checked?.[cid];
-    }));
-  });
-
-  let checkedCount = 0;
-  meals.forEach(meal => {
-    meal.items.forEach((_, idx) => {
-      if (weekData[dk(currentDay)]?.checked?.[meal.id + '_' + idx]) checkedCount++;
-    });
-  });
-  kcal = extraKcal;
-  meals.forEach(meal => {
-    meal.items.forEach((item, idx) => {
-      if (weekData[dk(currentDay)]?.checked?.[meal.id + '_' + idx]) kcal += item.k;
-    });
-  });
-
-  const adh = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
-
+  const adh = total>0 ? Math.round((checked/total)*100) : 0;
   document.getElementById('sKcal').textContent = kcal;
-  document.getElementById('sItems').textContent = checkedCount + '/' + total;
-  document.getElementById('sAdh').textContent = adh + '%';
-  document.getElementById('adhFill').style.width = adh + '%';
+  document.getElementById('sItems').textContent = checked+'/'+total;
+  document.getElementById('sAdh').textContent = adh+'%';
+  document.getElementById('adhFill').style.width = adh+'%';
 
-  let weekSum = 0, weekDays = 0;
-  DAYS.forEach((_, i) => {
-    const dd = weekData[dk(i)] || {};
-    const cnt = Object.values(dd.checked || {}).filter(Boolean).length;
-    if (cnt > 0) {
-      const tot = getMeals(i).reduce((s, m) => s + m.items.length, 0);
-      weekSum += Math.round((cnt / tot) * 100);
-      weekDays++;
+  let wSum=0, wDays=0;
+  DAYS.forEach((_,i) => {
+    const cnt = Object.values(weekData[dk(i)]?.checked||{}).filter(Boolean).length;
+    if (cnt>0) {
+      const tot = getMeals(i).reduce((s,m)=>s+m.items.length,0);
+      wSum += Math.round((cnt/tot)*100);
+      wDays++;
     }
   });
-  document.getElementById('sWeek').textContent = weekDays > 0 ? Math.round(weekSum / weekDays) + '%' : '—';
-  document.getElementById('sWeekSub').textContent = weekDays + ' día' + (weekDays !== 1 ? 's' : '') + ' registrados';
+  document.getElementById('sWeek').textContent = wDays>0 ? Math.round(wSum/wDays)+'%' : '—';
+  document.getElementById('sWeekSub').textContent = wDays+' día'+(wDays!==1?'s':'')+' registrados';
 }
 
 async function saveDay() {
   const extraTextEl = document.getElementById('extraText');
   const extraKcalEl = document.getElementById('extraKcal');
-
-  if (!weekData[dk(currentDay)]) weekData[dk(currentDay)] = { checked: {}, extras: '', extraKcal: 0 };
+  if (!weekData[dk(currentDay)]) weekData[dk(currentDay)] = {checked:{},extras:'',extraKcal:0};
   if (extraTextEl) weekData[dk(currentDay)].extras = extraTextEl.value;
-  if (extraKcalEl) weekData[dk(currentDay)].extraKcal = parseInt(extraKcalEl.value) || 0;
+  if (extraKcalEl) weekData[dk(currentDay)].extraKcal = parseInt(extraKcalEl.value)||0;
 
   const btn = document.getElementById('saveBtn');
   btn.classList.add('saving');
   btn.textContent = 'Guardando...';
-
   const ok = await saveToBin();
   btn.classList.remove('saving');
   btn.textContent = 'Guardar día';
-
   showToast(ok ? '✓ Guardado' : '✓ Guardado localmente');
 }
 
 async function init() {
   currentDay = getTodayIndex();
+  document.getElementById('mealsSection').innerHTML = '<div class="loading">Cargando...</div>';
+  await loadBin();
   buildNav();
-  document.getElementById('mealsSection').innerHTML = '<div class="loading">Cargando datos...</div>';
-
-  await initBin();
   renderDay();
 }
 
